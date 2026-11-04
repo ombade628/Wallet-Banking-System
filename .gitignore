@@ -2,9 +2,6 @@
 .env
 .env.local
 
-# Local scripts
-run-all.bat
-run-all.sh
 
 # Node
 node_modules/
