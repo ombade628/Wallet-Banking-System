@@ -1,0 +1,22 @@
+# Secrets
+.env
+.env.local
+
+# Local scripts
+run-all.bat
+run-all.sh
+
+# Node
+node_modules/
+dist/
+build/
+
+# Java
+target/
+.mvn/
+*.class
+
+# IDE
+.vscode/
+.idea/
+*.iml
