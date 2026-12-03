@@ -1,4 +1,4 @@
-package com.bank.banking;
+	package com.bank.banking;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
