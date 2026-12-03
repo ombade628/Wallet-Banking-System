@@ -108,47 +108,83 @@ public class StaffController {
                 "role",     requestedRole
         ));
     }
-
+    
     @PutMapping("/staff/{id}")
-    public ResponseEntity<?> update(@PathVariable UUID id, @RequestBody UpdateStaff req) {
-        if (req.fullName() == null && req.email() == null) {
+    public ResponseEntity<?> update(@PathVariable UUID id, @RequestBody UpdateStaff req, Authentication auth) {
+        if (req.fullName() == null && req.email() == null)
             return ResponseEntity.badRequest().body(Map.of("error", "at least one of fullName or email is required"));
-        }
-        return ResponseEntity.ok(toMap(staff.update(id, req.fullName(), req.email())));
+        return ResponseEntity.ok(toMap(staff.update(id, req.fullName(), req.email(), auth)));
     }
 
     @PutMapping("/staff/{id}/role")
-    public ResponseEntity<?> changeRole(@PathVariable UUID id, @RequestParam String role) {
+    public ResponseEntity<?> changeRole(@PathVariable UUID id, @RequestParam String role, Authentication auth) {
         Role newRole;
-        try {
-            newRole = Role.valueOf(role.toUpperCase());
-        } catch (IllegalArgumentException e) {
-            return ResponseEntity.badRequest().body(Map.of("error", "invalid role"));
-        }
-        staff.changeRole(id, newRole);
+        try { newRole = Role.valueOf(role.toUpperCase()); }
+        catch (IllegalArgumentException e) { return ResponseEntity.badRequest().body(Map.of("error", "invalid role")); }
+        staff.changeRole(id, newRole, auth);
         return ResponseEntity.noContent().build();
     }
 
     @PutMapping("/staff/{id}/enabled")
-    public ResponseEntity<?> setEnabled(@PathVariable UUID id, @RequestParam boolean enabled) {
-        staff.setEnabled(id, enabled);
+    public ResponseEntity<?> setEnabled(@PathVariable UUID id, @RequestParam boolean enabled, Authentication auth) {
+        staff.setEnabled(id, enabled, auth);
         return ResponseEntity.noContent().build();
     }
 
     @PutMapping("/staff/{id}/password")
-    public ResponseEntity<?> resetPassword(@PathVariable UUID id, @RequestBody ResetPassword req) {
-        if (req.newPassword() == null || req.newPassword().length() < 8 || req.newPassword().length() > 100) {
+    public ResponseEntity<?> resetPassword(@PathVariable UUID id, @RequestBody ResetPassword req, Authentication auth) {
+        if (req.newPassword() == null || req.newPassword().length() < 8 || req.newPassword().length() > 100)
             return ResponseEntity.badRequest().body(Map.of("error", "Password must be 8-100 characters"));
-        }
-        staff.resetPassword(id, req.newPassword());
+        staff.resetPassword(id, req.newPassword(), auth);
         return ResponseEntity.noContent().build();
     }
 
     @DeleteMapping("/staff/{id}")
-    public ResponseEntity<?> delete(@PathVariable UUID id) {
-        staff.delete(id);
+    public ResponseEntity<?> delete(@PathVariable UUID id, Authentication auth) {
+        staff.delete(id, auth);
         return ResponseEntity.noContent().build();
     }
+
+//    @PutMapping("/staff/{id}")
+//    public ResponseEntity<?> update(@PathVariable UUID id, @RequestBody UpdateStaff req) {
+//        if (req.fullName() == null && req.email() == null) {
+//            return ResponseEntity.badRequest().body(Map.of("error", "at least one of fullName or email is required"));
+//        }
+//        return ResponseEntity.ok(toMap(staff.update(id, req.fullName(), req.email())));
+//    }
+
+//    @PutMapping("/staff/{id}/role")
+//    public ResponseEntity<?> changeRole(@PathVariable UUID id, @RequestParam String role) {
+//        Role newRole;
+//        try {
+//            newRole = Role.valueOf(role.toUpperCase());
+//        } catch (IllegalArgumentException e) {
+//            return ResponseEntity.badRequest().body(Map.of("error", "invalid role"));
+//        }
+//        staff.changeRole(id, newRole);
+//        return ResponseEntity.noContent().build();
+//    }
+//
+//    @PutMapping("/staff/{id}/enabled")
+//    public ResponseEntity<?> setEnabled(@PathVariable UUID id, @RequestParam boolean enabled) {
+//        staff.setEnabled(id, enabled);
+//        return ResponseEntity.noContent().build();
+//    }
+
+//    @PutMapping("/staff/{id}/password")
+//    public ResponseEntity<?> resetPassword(@PathVariable UUID id, @RequestBody ResetPassword req) {
+//        if (req.newPassword() == null || req.newPassword().length() < 8 || req.newPassword().length() > 100) {
+//            return ResponseEntity.badRequest().body(Map.of("error", "Password must be 8-100 characters"));
+//        }
+//        staff.resetPassword(id, req.newPassword());
+//        return ResponseEntity.noContent().build();
+//    }
+//
+//    @DeleteMapping("/staff/{id}")
+//    public ResponseEntity<?> delete(@PathVariable UUID id) {
+//        staff.delete(id);
+//        return ResponseEntity.noContent().build();
+//    }
 
     @GetMapping("/staff/stats")
     public ResponseEntity<Map<String, Object>> stats() {
