@@ -4,4 +4,4 @@
 
 -- Seed a pending loan
 INSERT INTO loan (amount, interest_rate, tenure_months, status, outstanding_amount, emi_amount, applied_date, customer_id)
-VALUES (500000.00, 10.50, 24, 'PENDING', 500000.00, 23163.00, CURRENT_DATE, 'customer-uuid-here');
+VALUES (500000.00, 10.50, 24, 'PENDING', 500000.00, 23163.00, CURRENT_DATE, '00000000-0000-0000-0000-000000000001');

@@ -1,2 +1,2 @@
 ALTER TABLE transactions
-    MODIFY from_account_id CHAR(36) NULL;
+    ALTER COLUMN from_account_id DROP NOT NULL;
