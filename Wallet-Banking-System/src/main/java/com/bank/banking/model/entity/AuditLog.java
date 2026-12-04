@@ -1,8 +1,6 @@
 package com.bank.banking.model.entity;
 
 import jakarta.persistence.*;
-import org.hibernate.annotations.JdbcTypeCode;
-import org.hibernate.type.SqlTypes;
 
 import java.time.Instant;
 import java.util.UUID;
@@ -15,8 +13,7 @@ public class AuditLog {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
 
-	@JdbcTypeCode(SqlTypes.CHAR)
-	@Column(name = "user_id", nullable = false, columnDefinition = "CHAR(36)")
+	@Column(name = "user_id", nullable = false)
 	private UUID userId;
 
 	@Column(nullable = false, length = 50)

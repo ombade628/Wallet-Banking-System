@@ -7,16 +7,11 @@ import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.UUID;
 
-import org.hibernate.annotations.JdbcTypeCode;
-import org.hibernate.type.SqlTypes;
-
 @Entity
 @Table(name = "accounts")
 public class Account {
 
 	@Id
-	@JdbcTypeCode(SqlTypes.CHAR) 
-	@Column(columnDefinition = "CHAR(36)")
 	private UUID id = UUID.randomUUID();
 
 	@Column(name = "account_number", nullable = false, unique = true, length = 20)
@@ -29,7 +24,7 @@ public class Account {
 	@Column(nullable = false, precision = 19, scale = 2)
 	private BigDecimal balance = BigDecimal.ZERO;
 
-	@Column(nullable = false, columnDefinition = "CHAR(3)")
+	@Column(nullable = false, length = 3)
 	private String currency = "INR";
 
 	@Enumerated(EnumType.STRING)

@@ -10,7 +10,6 @@ import java.util.UUID;
 public class Transaction {
 
 	@Id
-	@Column(columnDefinition = "CHAR(36)")
 	private UUID id = UUID.randomUUID();
 
 	@Column(name = "request_id", nullable = false, unique = true, length = 64)
@@ -27,7 +26,7 @@ public class Transaction {
 	@Column(nullable = false, precision = 19, scale = 2)
 	private BigDecimal amount;
 
-	@Column(nullable = false, columnDefinition = "CHAR(3)")
+	@Column(nullable = false, length = 3)
 	private String currency;
 
 	@Enumerated(EnumType.STRING)

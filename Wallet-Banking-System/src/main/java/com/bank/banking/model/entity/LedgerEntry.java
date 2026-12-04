@@ -10,7 +10,6 @@ import java.util.UUID;
 public class LedgerEntry {
 
 	@Id
-	@Column(columnDefinition = "CHAR(36)")
 	private UUID id = UUID.randomUUID();
 
 	@ManyToOne(fetch = FetchType.LAZY, optional = false)
