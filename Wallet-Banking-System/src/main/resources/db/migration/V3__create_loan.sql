@@ -13,7 +13,7 @@ CREATE TABLE loan (
     moratorium_months INT,
     moratorium_start_date DATE,
     moratorium_end_date DATE,
-    customer_id CHAR(36),
+    customer_id UUID,
     CONSTRAINT fk_loan_customer
         FOREIGN KEY (customer_id) REFERENCES users(id)
 );
