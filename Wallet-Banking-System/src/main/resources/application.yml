@@ -1,6 +1,6 @@
 spring:
   flyway:
-    enabled: false
+    enabled: true
     baseline-on-migrate: true
   application:
     name: javabank

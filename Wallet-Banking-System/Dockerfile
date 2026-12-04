@@ -15,16 +15,18 @@ RUN mkdir -p /build/migrations && \
 # ---- Runtime stage ----
 FROM eclipse-temurin:21-jre-alpine
 RUN addgroup -S bank && adduser -S bank -G bank
-RUN apk add --no-cache curl
+RUN apk add --no-cache curl wget
 WORKDIR /app
 
 # Copy JAR and independently extracted migration scripts
 COPY --from=build --chown=bank:bank /build/target/banking-system-1.0.0.jar /app/app.jar
 COPY --from=build --chown=bank:bank /build/migrations /app/db/migration
 
-# Download Flyway CLI (lightweight, no need to bundle in JAR)
+# Download Flyway CLI, make executable, and symlink
 RUN wget -qO- https://repo1.maven.org/maven2/org/flywaydb/flyway-commandline/10.10.0/flyway-commandline-10.10.0-linux-x64.tar.gz | tar -xz -C /opt && \
-    ln -s /opt/flyway-10.10.0/flyway /usr/local/bin/flyway
+    chmod -R +x /opt/flyway-10.10.0 && \
+    ln -s /opt/flyway-10.10.0/flyway /usr/local/bin/flyway && \
+    chmod +x /usr/local/bin/flyway
 
 USER bank
 EXPOSE 8080
