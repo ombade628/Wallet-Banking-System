@@ -6,27 +6,11 @@ RUN mvn -q -DskipTests dependency:go-offline
 COPY src src
 RUN mvn -q -DskipTests package
 
-# Extract migration scripts from JAR for independent execution
-RUN mkdir -p /build/migrations && \
-    cd /build/migrations && \
-    jar xf /build/target/banking-system-1.0.0.jar BOOT-INF/classes/db/migration && \
-    mv BOOT-INF/classes/db/migration/* .
-
 # ---- Runtime stage ----
 FROM eclipse-temurin:21-jre-alpine
 RUN addgroup -S bank && adduser -S bank -G bank
-RUN apk add --no-cache curl wget bash
 WORKDIR /app
-
 COPY --from=build --chown=bank:bank /build/target/banking-system-1.0.0.jar /app/app.jar
-COPY --from=build --chown=bank:bank /build/migrations /app/db/migration
-
-RUN wget -qO- https://repo1.maven.org/maven2/org/flywaydb/flyway-commandline/10.10.0/flyway-commandline-10.10.0-linux-x64.tar.gz | tar -xz -C /opt && \
-    chmod -R +x /opt/flyway-10.10.0 && \
-    ln -s /opt/flyway-10.10.0/flyway /usr/local/bin/flyway && \
-    chmod +x /usr/local/bin/flyway
-
 USER bank
 EXPOSE 8080
-
-ENTRYPOINT ["sh", "-c", "flyway -url=\"$SPRING_DATASOURCE_URL\" -user=\"$SPRING_DATASOURCE_USERNAME\" -password=\"$SPRING_DATASOURCE_PASSWORD\" -locations=filesystem:/app/db/migration migrate && exec java -jar /app/app.jar"]
+ENTRYPOINT ["java","-jar","/app/app.jar"]
